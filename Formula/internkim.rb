@@ -7,15 +7,15 @@
 class Internkim < Formula
   desc "Run your company's agent, messenger and web app on this computer"
   homepage "https://intern.kim"
-  url "https://github.com/yeomyeonggeori/internkim/releases/download/v0.0.47/internkim-macos-arm64.tar.gz"
-  sha256 "f366472377f6ed2c6b1250c27dbbab1fe0c17571ba24b56896b4e6abf3d2f3b3"
+  url "https://github.com/yeomyeonggeori/internkim/releases/download/v0.0.61/internkim-macos-arm64.tar.gz"
+  sha256 "2047873588dc03d99d32f7d19fe2ce5677e84e2966375f9ebb0d7ad739b65639"
   license "Apache-2.0"
-  version "0.0.47"
+  version "0.0.61"
   version_scheme 1
 
   bottle do
-    root_url "https://github.com/yeomyeonggeori/internkim/releases/download/v0.0.47"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "7fcd3b4184b254425ecee117e106dd9eb9a59be038443fd99f35ff52972849ca"
+    root_url "https://github.com/yeomyeonggeori/internkim/releases/download/v0.0.61"
+    sha256 cellar: :any_skip_relocation, arm64_ventura: "7807903ceb8abcc2047c343a90dba8b4ff892845d833fb383267b56eed0bb3a2"
   end
 
   depends_on "postgresql@17"
@@ -34,9 +34,9 @@ class Internkim < Formula
   end
 
   def post_install
-    system "env", "UV_PYTHON_INSTALL_DIR=#{HOMEBREW_PREFIX}/opt/internkim/libexec/python", "UV_PYTHON_BIN_DIR=#{HOMEBREW_PREFIX}/opt/internkim/libexec/python/bin", "#{HOMEBREW_PREFIX}/opt/internkim/libexec/uv", "--no-cache", "python", "install", "--default", "--preview-features", "python-install-default", "3.13.13"
-    system "#{HOMEBREW_PREFIX}/opt/internkim/libexec/uv", "--no-cache", "venv", "--clear", "--no-python-downloads", "--python", "#{HOMEBREW_PREFIX}/opt/internkim/libexec/python/bin/python3", "#{HOMEBREW_PREFIX}/opt/internkim/libexec/document-venv"
-    system "#{HOMEBREW_PREFIX}/opt/internkim/libexec/uv", "--no-cache", "pip", "sync", "--require-hashes", "--no-build", "--python", "#{HOMEBREW_PREFIX}/opt/internkim/libexec/document-venv/bin/python", "#{HOMEBREW_PREFIX}/opt/internkim/libexec/document-conversion/requirements.txt"
+    system "env", "UV_PYTHON_INSTALL_DIR=#{HOMEBREW_PREFIX}/opt/internkim/libexec/python", "UV_PYTHON_BIN_DIR=#{HOMEBREW_PREFIX}/opt/internkim/libexec/python/bin", "UV_PYTHON_CACHE_DIR=#{HOMEBREW_PREFIX}/var/cache/internkim/python", "#{HOMEBREW_PREFIX}/opt/internkim/libexec/uv", "--cache-dir", "#{HOMEBREW_PREFIX}/var/cache/internkim/uv", "python", "install", "--default", "--preview-features", "python-install-default", "3.13.13"
+    system "#{HOMEBREW_PREFIX}/opt/internkim/libexec/uv", "--cache-dir", "#{HOMEBREW_PREFIX}/var/cache/internkim/uv", "venv", "--clear", "--no-python-downloads", "--python", "#{HOMEBREW_PREFIX}/opt/internkim/libexec/python/bin/python3", "#{HOMEBREW_PREFIX}/opt/internkim/libexec/document-venv"
+    system "#{HOMEBREW_PREFIX}/opt/internkim/libexec/uv", "--cache-dir", "#{HOMEBREW_PREFIX}/var/cache/internkim/uv", "pip", "sync", "--require-hashes", "--no-build", "--python", "#{HOMEBREW_PREFIX}/opt/internkim/libexec/document-venv/bin/python", "#{HOMEBREW_PREFIX}/opt/internkim/libexec/document-conversion/requirements.txt"
     system "#{HOMEBREW_PREFIX}/opt/internkim/libexec/document-venv/bin/python", "-c", "import plistlib, platform, xml.etree.ElementTree, anydoc, bs4, markdownify, pypdf, pypdfium2"
     system "#{HOMEBREW_PREFIX}/opt/internkim/bin/internkim", "prepare-skills"
     if File.exist?("/var/lib/internkim/current")
