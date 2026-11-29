@@ -7,18 +7,17 @@
 class Internkim < Formula
   desc "Run your company's agent, messenger and web app on this computer"
   homepage "https://intern.kim"
-  url "https://github.com/yeomyeonggeori/internkim/releases/download/v0.0.70/internkim-macos-arm64.tar.gz"
-  sha256 "f77ec2e84e883b17ba6145b6baa7ec198b950e82e8c5d06f960e6d8ac10be848"
+  url "https://github.com/yeomyeonggeori/internkim/releases/download/v0.0.71/internkim-macos-arm64.tar.gz"
+  sha256 "22750d109496a74b4d7d32a59ac75676d60d3f736efa092b3bffc6f203190cfc"
   license "Apache-2.0"
-  version "0.0.70"
+  version "0.0.71"
   version_scheme 1
 
   bottle do
-    root_url "https://github.com/yeomyeonggeori/internkim/releases/download/v0.0.70"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "29deae06f26de4aa3d1f419e7e2a2ab4a31396db3b83ad43f49463647766b649"
+    root_url "https://github.com/yeomyeonggeori/internkim/releases/download/v0.0.71"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b19d26279aa6e72accf0b42c9c0ac24df3d3c7772266b7d9c9209ccc151c4f89"
   end
 
-  depends_on "postgresql@17"
   depends_on "redis"
   depends_on "git"
   depends_on "ffmpeg"
