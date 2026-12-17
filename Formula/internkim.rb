@@ -7,15 +7,15 @@
 class Internkim < Formula
   desc "Run your company's agent, messenger and web app on this computer"
   homepage "https://intern.kim"
-  url "https://github.com/yeomyeonggeori/internkim/releases/download/v0.0.109/internkim-macos-arm64.tar.gz"
-  sha256 "b14deef9c1adce6fa843971d478bdccd4480aba851e00acb01d95aec146b0d45"
+  url "https://github.com/yeomyeonggeori/internkim/releases/download/v0.0.110/internkim-macos-arm64.tar.gz"
+  sha256 "63842c5c97c39f100353b0116711f31b2ad6dc5686c4a1592163ed4351814240"
   license "Apache-2.0"
-  version "0.0.109"
+  version "0.0.110"
   version_scheme 1
 
   bottle do
-    root_url "https://github.com/yeomyeonggeori/internkim/releases/download/v0.0.109"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "00cc2b6be35b1f7110057dbe89d20f9dcdf75d8389a1e41833ee62a188071d5b"
+    root_url "https://github.com/yeomyeonggeori/internkim/releases/download/v0.0.110"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8f731176afa109d4c2860e8f5153555ca2c531c1cd4a89f7e5a667aabf2dcf1c"
   end
 
   depends_on "redis"
